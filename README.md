@@ -1,4 +1,4 @@
-## Overview
+## Differential Gene Expression Pipeline - Thalamus atlas
 
 This pipeline performs differential gene expression (DEG) analysis on pseudobulk RNA-seq
 data while correcting for unwanted technical variation using RUVSeq. It consists of three
