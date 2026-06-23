@@ -231,32 +231,28 @@ explicit `library()` call — it is accessed internally by `lfcShrink(type = "ap
 ## Directory Structure
 
 ```
-project/
+Thalamus_atlas_differential_gene_expression/
 ├── README.Rmd
-├── 01_RUVseq_k_selection.R
-├── 02_RUVseq.R
-├── 03_DEGs.R
-├── metadata.csv
-├── counts.csv
-└── outputs/
-    ├── k_summary_RUVs.csv
-    ├── RUVs_PCA_grid.pdf
-    ├── RUVs_varPart_grid.pdf
-    ├── RUVs_k2_PCA_RLE.pdf
-    ├── metadata_RUVs_k2.csv
-    ├── FTD_DEGs_preShrink_RUVseq.csv
-    └── FTD_DEGs_RUVseq.csv
+    ├──scripts
+       ├── RUVseq_Eval.R
+       ├── RUVseq.R
+       ├── DEGs.R
+
+    ├── outputs/
+       ├── k_summary_RUVs.csv
+       ├── RUVs_PCA_grid.pdf
+       ├── RUVs_varPart_grid.pdf
+       ├── RUVs_k2_PCA_RLE.pdf
+       ├── metadata_RUVs_k2.csv
+       ├── FTD_DEGs_preShrink_RUVseq.csv
+       └── FTD_DEGs_RUVseq.csv
 ```
 
 ---
 
 ## Running the Full Pipeline
 
-```{bash run-pipeline, eval=FALSE}
-Rscript 01_RUVseq_k_selection.R   # inspect outputs, choose selected_k
-Rscript 02_RUVseq.R               # set selected_k at top of script first
-Rscript 03_DEGs.R                 # set selected_k at top of script first (must match Script 2)
-```
+Interactively in RStudio — set the configuration variables of each script before sourcing.
 
 `selected_k` must be set consistently across Scripts 2 and 3 — a mismatch will cause the
 metadata file lookup in Script 3 to fail or use the wrong `W` factors.
