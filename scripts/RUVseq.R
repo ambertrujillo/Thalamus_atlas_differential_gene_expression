@@ -3,8 +3,6 @@
 ##### in which RUVseq is run to create W factors for the inclusion in the DEG model #####
 #########################################################################################
 
-setwd("")
-
 library(RUVSeq)
 library(EDASeq)
 library(RColorBrewer)

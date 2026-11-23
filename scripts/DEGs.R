@@ -4,8 +4,6 @@
 ##### DEG model                                                                #####
 ####################################################################################
 
-setwd("")
-
 BiocManager::install(c("DESeq2", "apeglm"))
 
 library(DESeq2)

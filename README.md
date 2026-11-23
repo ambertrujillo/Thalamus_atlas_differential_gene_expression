@@ -14,34 +14,10 @@ sequential scripts:
 
 ---
 
-## Pipeline Flow
+## Pipeline Workflow
 
-```
-counts.csv ──────────────┐
-metadata.csv ────────────┤
-                          ▼
-                    RUVseq_Eval.R
-                          │
-                          ▼
-              k_summary_RUVs.csv
-              RUVs_PCA_grid.pdf
-              RUVs_varPart_grid.pdf
-                          │
-                  (choose selected_k)
-                          ▼
-                      RUVseq.R
-                          │
-                          ▼
-          metadata_RUVs_k{selected_k}.csv
-          RUVs_k{selected_k}_PCA_RLE.pdf
-                          │
-                          ▼
-                       DEGs.R
-                          │
-                          ▼
-          FTD_DEGs_preShrink_RUVseq.csv
-          FTD_DEGs_RUVseq.csv
-```
+![screenshot](images/RUVseq.png)
+
 
 ---
 

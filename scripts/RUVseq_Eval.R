@@ -4,8 +4,6 @@
 ##### variance partitioning analysis.                                        #####
 ##################################################################################
 
-setwd("")
-
 library(RUVseq)
 library(EDASeq)
 library(RColorBrewer)
