@@ -4,13 +4,14 @@ This pipeline performs differential gene expression (DEG) analysis on pseudobulk
 data while correcting for unwanted technical variation using RUVSeq. It consists of three
 sequential scripts:
 
-1. **`RUVseq_Eval.R`** — evaluates candidate values of `k` (number of latent
+1. **`preprocess.R`** — creates metadata.csv and counts.csv for each cell type of interest and for AD and FTD separately. 
+2. **`RUVseq_Eval.R`** — evaluates candidate values of `k` (number of latent
    factors of unwanted variation) using variance partitioning, to choose the optimal `k`
-   for the final RUVs run
-2. **`RUVseq.R`** — runs RUVs at the selected `k`, producing PCA/RLE diagnostic plots
-   and a metadata file with `W` factors appended
-3. **`DEGs.R`** — runs DESeq2 using the RUVs-corrected metadata, including a
-   collinearity check (VIF), and outputs shrunk and unshrunk differential expression results
+   for the final RUVs run.
+3. **`RUVseq.R`** — runs RUVs at the selected `k`, producing PCA/RLE diagnostic plots
+   and a metadata file with `W` factors appended.
+4. **`DEGs.R`** — runs DESeq2 using the RUVs-corrected metadata, including a
+   collinearity check (VIF), and outputs shrunk and unshrunk differential expression results.
 
 ---
 
@@ -35,8 +36,42 @@ install.packages(c("RColorBrewer", "gridExtra", "car"))
 ```
 
 ---
+## Script 1: `preprocess.R`
 
-## Script 1: `RUVseq_Eval.R`
+### Purpose
+
+Create cell type specific metadata and raw count data for AD and FTD separately. It first pseudobulks the data by SampleID then ensures that metadata and count data are in the same order and formatted for RUVseq and DEG analysis.
+
+### Inputs
+
+| File | Description |
+|---|---|
+| `Thalamus_SampleID.csv` | Sample-level metadata. This can be downloaded from Synapse syn77615536 (csv_data.zip) Must include `SampleID`, `general_disease`, `study`, `Sex`, `AgeDeath` |
+| `thalamus_adata.h5ad` | Raw pseudobulk gene × sample count matrix. First column (`X`) contains gene names. This can be downloaded from Synapse syn78779476 |
+
+### Outputs
+
+| File | Description |
+|---|---|
+| `metadata.csv` | cell type-specific and disease-specific metadata created by preprocess.R |
+| `counts.csv` | cell type-specific and disease-specific raw count data created by preprocess.R |
+
+### Dependencies
+
+```
+library(SummarizedExperiment)
+library(zellkonverter)
+library(harmony)
+library(Seurat)
+library(SeuratDisk)
+library(reticulate)
+library(anndata)
+library(tidyverse)
+library(ggplot2)
+```
+---
+
+## Script 2: `RUVseq_Eval.R`
 
 ### Purpose
 
@@ -50,8 +85,8 @@ default assumption.
 
 | File | Description |
 |---|---|
-| `metadata.csv` | Sample-level metadata. Must include `SampleID`, `general_disease`, `study`, `Sex`, `AgeDeath` |
-| `counts.csv` | Raw pseudobulk gene × sample count matrix. First column (`X`) contains gene names |
+| `metadata.csv` | cell type-specific and disease-specific metadata created by preprocess.R |
+| `counts.csv` | cell type-specific and disease-specific raw count data created by preprocess.R |
 
 ### Outputs
 
@@ -83,7 +118,7 @@ library(gridExtra)
 
 ---
 
-## Script 2: `RUVseq.R`
+## Script 3: `RUVseq.R`
 
 ### Purpose
 
@@ -94,8 +129,8 @@ and saves an updated metadata file ready for DESeq2.
 
 | File | Description |
 |---|---|
-| `metadata.csv` | Same sample-level metadata as Script 1 |
-| `counts.csv` | Same raw pseudobulk count matrix as Script 1 |
+| `metadata.csv` | cell type-specific and disease-specific metadata created by preprocess.R |
+| `counts.csv` | cell type-specific and disease-specific raw count data created by preprocess.R |
 
 ### User Configuration
 
@@ -127,7 +162,7 @@ library(RColorBrewer)
 
 ---
 
-## Script 3: `DEGs.R`
+## Script 4: `DEGs.R`
 
 ### Purpose
 
@@ -210,11 +245,14 @@ explicit `library()` call — it is accessed internally by `lfcShrink(type = "ap
 Thalamus_atlas_differential_gene_expression/
 ├── README.Rmd
     ├──scripts
+       ├── preprocess.R
        ├── RUVseq_Eval.R
        ├── RUVseq.R
        ├── DEGs.R
 
     ├── outputs/
+       ├── metadata.csv
+       ├── counts.csv
        ├── k_summary_RUVs.csv
        ├── RUVs_PCA_grid.pdf
        ├── RUVs_varPart_grid.pdf
