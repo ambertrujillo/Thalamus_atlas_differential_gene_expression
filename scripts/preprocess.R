@@ -15,19 +15,21 @@ library(ggplot2)
 ### Choose celltype of interest to run DEGs on ###
 celltype = "cell type of interest"
 
-### Read in adata ###
+### Read in adata and subset it by cell type ###
 data <- read_h5ad("thalamus_adata.h5ad")
+data <- data[data$obs$annotation_06012026 == celltype, ]
 
-### Subset AD and cell type of interest ###
 
 counts = data$layers["counts"]
 counts = CreateSeuratObject(counts = t(as.matrix(counts)), meta.data=data$obs)
 pseudobulk = AggregateExpression(counts, group.by = "SampleID", assay = "RNA", slot = "counts")
 
+
 count_matrix = pseudobulk$RNA
 
 count_matrix = as.matrix(count_matrix)
 
+### Subset AD###
 # Work with Metadata
 ### Read in the metdata to see the sample numbers
 metadata = read.csv("Thalamus_SampleID.csv")
@@ -35,7 +37,6 @@ metadata = read.csv("Thalamus_SampleID.csv")
 length(unique(metadata$SampleID))
 
 metadata = subset(metadata, study %in% "Mathys")
-metadata = subset(metadata, annotation_04142026 %in% celltype)
 
 ### Fix the naming issues that SeuratAggregate introduced
 colnames(count_matrix) <- gsub("^g", "", colnames(count_matrix))
@@ -62,16 +63,7 @@ write.csv(counts, file = "AD/counts.csv")
 
 
 
-### FTD ###
-
-counts = data$layers["counts"]
-counts = CreateSeuratObject(counts = t(as.matrix(counts)), meta.data=data$obs)
-pseudobulk = AggregateExpression(counts, group.by = "SampleID", assay = "RNA", slot = "counts")
-
-count_matrix = pseudobulk$RNA
-
-count_matrix = as.matrix(count_matrix)
-
+### Subset FTD ###
 # Work with Metadata
 ### Read in the metdata to see the sample numbers
 metadata = read.csv("Thalamus_SampleID.csv")
@@ -79,7 +71,6 @@ metadata = read.csv("Thalamus_SampleID.csv")
 length(unique(metadata$SampleID))
 
 metadata = subset(metadata, study %in% c("Biogen", "Marsan"))
-metadata = subset(metadata, annotation_04142026 %in% celltype)
 
 ### Fix the naming issues that SeuratAggregate introduced
 colnames(count_matrix) <- gsub("^g", "", colnames(count_matrix))

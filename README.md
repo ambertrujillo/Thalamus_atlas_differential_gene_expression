@@ -47,7 +47,7 @@ Create cell type specific metadata and raw count data for AD and FTD separately.
 | File | Description |
 |---|---|
 | `Thalamus_SampleID.csv` | Sample-level metadata. This can be downloaded from Synapse syn77615536 (csv_data.zip) Must include `SampleID`, `general_disease`, `study`, `Sex`, `AgeDeath` |
-| `thalamus_adata.h5ad` | Raw pseudobulk gene × sample count matrix. First column (`X`) contains gene names. This can be downloaded from Synapse syn78779476 |
+| `thalamus_adata.h5ad` | Raw pseudobulk gene × sample count matrix. First column (`X`) contains gene names. This can be downloaded from Synapse syn78853995 |
 
 ### Outputs
 
