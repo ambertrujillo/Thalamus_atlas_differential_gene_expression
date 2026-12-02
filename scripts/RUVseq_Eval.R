@@ -4,7 +4,7 @@
 ##### variance partitioning analysis.                                        #####
 ##################################################################################
 
-library(RUVseq)
+library(RUVSeq)
 library(EDASeq)
 library(RColorBrewer)
 library(limma)
