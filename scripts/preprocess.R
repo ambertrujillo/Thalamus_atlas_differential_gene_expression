@@ -68,7 +68,7 @@ write.csv(counts, file = "AD/counts.csv")
 ### Read in the metdata to see the sample numbers
 metadata = read.csv("Thalamus_SampleID.csv")
 
-length(unique(metadata$SampleID))
+metadata = metadata[!duplicated(metadata$SampleID), ]
 
 metadata = subset(metadata, study %in% c("Biogen", "Marsan"))
 
