@@ -70,7 +70,7 @@ metadata = read.csv("Thalamus_SampleID.csv")
 
 metadata = metadata[!duplicated(metadata$SampleID), ]
 
-metadata = subset(metadata, study %in% c("Biogen", "Marsan"))
+metadata = subset(metadata, study %in% c("Trujillo", "Marsan"))
 
 ### Fix the naming issues that SeuratAggregate introduced
 colnames(count_matrix) <- gsub("^g", "", colnames(count_matrix))

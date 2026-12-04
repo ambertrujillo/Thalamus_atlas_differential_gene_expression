@@ -13,7 +13,7 @@ library(car)
 selected_k = 2
 
 ##### Make sure that your count matrix matches the order of your metadata
-metadata = read.csv(paste0("metadata_RUVs_k", selected_k, ".csv")
+metadata = read.csv(paste0("metadata_RUVs_k", selected_k, ".csv"))
 
 ## Remove unnecessary column
 counts = read.csv("counts.csv")
